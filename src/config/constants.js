@@ -125,3 +125,9 @@ export const RESOLUTION_STATUS = Object.freeze({
   UNRESOLVED: 'unresolved',
   UNUSABLE: 'unusable',
 })
+
+export const FINANCIAL_YEAR_STATUS = Object.freeze({
+  AVAILABLE: 'available',
+  MISSING: 'missing',
+  UNRESOLVED: 'unresolved',
+})
