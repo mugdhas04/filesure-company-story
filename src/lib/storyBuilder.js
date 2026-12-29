@@ -29,7 +29,6 @@ function sourceReference(record) {
  */
 export function buildCorporateEvent(record) {
   const details = record.details ?? {}
-  const raw = record.originalRecord ?? {}
 
   let title = record.filingType || 'Other filing'
   let description = 'A filing was supplied.'
@@ -38,8 +37,7 @@ export function buildCorporateEvent(record) {
     case TYPES.INCORPORATION: {
       title = 'Company incorporation'
 
-      const capital =
-        details.capitalInr ?? raw.capital_inr
+      const capital = details.capitalInr 
 
       description = 'An incorporation filing was recorded.'
 
@@ -48,8 +46,7 @@ export function buildCorporateEvent(record) {
           ` Reported capital: ${formatCurrency(capital)}.`
       }
 
-      const directors =
-        details.directors ?? raw.directors
+      const directors = details.directors
 
       if (
         Array.isArray(directors) &&
@@ -65,8 +62,7 @@ export function buildCorporateEvent(record) {
     case TYPES.ANNUAL_RETURN: {
       title = 'Annual return'
 
-      const shareholders =
-        details.shareholders ?? raw.shareholders
+      const shareholders = details.shareholders
 
       description = Number.isFinite(shareholders)
         ? `The annual return reports ${formatNumber(shareholders)} shareholders.`
@@ -78,10 +74,9 @@ export function buildCorporateEvent(record) {
     case TYPES.SHARE_ALLOTMENT: {
       title = 'Share allotment'
 
-      const shares = details.shares ?? raw.shares
+      const shares = details.shares
 
-      const raised =
-        details.raisedInr ?? raw.raised_inr
+      const raised = details.raisedInr
 
       const parts = []
 
@@ -143,11 +138,7 @@ export function buildCorporateEvent(record) {
         ? 'Director appointment filing'
         : 'Director departure filing'
 
-      const name =
-        details.name ??
-        details.directorName ??
-        raw.name ??
-        raw.director
+      const name = details.name
 
       description =
         typeof name === 'string' && name.trim()
@@ -166,8 +157,6 @@ export function buildCorporateEvent(record) {
 
     financialYear:
       record.timelineFinancialYear ??
-      record.reportedFinancialYear ??
-      record.derivedFinancialYear ??
       null,
 
     filingDate: record.filingDate,
