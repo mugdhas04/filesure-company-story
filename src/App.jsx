@@ -1,4 +1,5 @@
-import FinancialOverview from './components/FinancialOverview.jsx'
+import { lazy, Suspense } from 'react'
+
 import {
   Layers,
   LoaderCircle,
@@ -10,6 +11,10 @@ import {
 
 import { useCompanyStory } from './hooks/useCompanyStory.js'
 import CompanyOverview from './components/CompanyOverview.jsx'
+
+const FinancialOverview = lazy(
+  () => import('./components/FinancialOverview.jsx')
+)
 
 function Header() {
   return (
@@ -179,8 +184,19 @@ export default function App() {
           <>
             <CompanyOverview model={model} />
 
-            {model.status !== 'empty' && (
-  <FinancialOverview model={model} />
+{model.status !== 'empty' && (
+  <Suspense
+    fallback={
+      <div
+        role="status"
+        className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600"
+      >
+        Loading financial visualisations...
+      </div>
+    }
+  >
+    <FinancialOverview model={model} />
+  </Suspense>
 )}
           </>
         ) : null}
