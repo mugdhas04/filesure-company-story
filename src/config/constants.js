@@ -91,6 +91,9 @@ INVALID_FILING_TYPE: 'INVALID_FILING_TYPE',
 
 MISSING_FIELD: 'MISSING_FIELD',
 INVALID_FIELD: 'INVALID_FIELD',
+
+CURRENCY_NORMALIZED: 'CURRENCY_NORMALIZED',
+FINANCIAL_YEAR_DERIVED: 'FINANCIAL_YEAR_DERIVED',
 })
 
 export const FIELD_STATUS = Object.freeze({
@@ -98,4 +101,10 @@ export const FIELD_STATUS = Object.freeze({
   MISSING: 'missing',
   INVALID: 'invalid',
   NOT_APPLICABLE: 'not_applicable',
+})
+
+export const FINANCIAL_YEAR_SOURCE = Object.freeze({
+  REPORTED: 'reported',
+  DERIVED: 'derived',
+  UNAVAILABLE: 'unavailable',
 })
