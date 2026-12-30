@@ -66,3 +66,23 @@ section {
     transition-duration: 0.01ms !important;
   }
 }
+/* Offset anchor navigation for the sticky header */
+#overview,
+#financials,
+#timeline,
+#insights,
+#data-quality,
+#filing-explorer {
+  scroll-margin-top: 160px;
+}
+
+/* Interactive disclosure elements */
+summary {
+  cursor: pointer;
+}
+
+/* Accessible text selection */
+::selection {
+  background-color: #dbeafe;
+  color: #14243a;
+}

@@ -15,19 +15,21 @@ import CompanyTimeline from './components/CompanyTimeline.jsx'
 import KeyInsights from './components/KeyInsights.jsx'
 import DataQualityPanel from './components/DataQualityPanel.jsx'
 import FilingExplorer from './components/FilingExplorer.jsx'
+import SectionNavigation from './components/SectionNavigation.jsx'
 
 const FinancialOverview = lazy(
   () => import('./components/FinancialOverview.jsx')
 )
 
-function Header() {
+
+function Header({ showNavigation }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
 
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
 
         <a
-          href="#overview"
+          href={showNavigation ? '#overview' : '#main-content'}
           className="flex items-center gap-3"
           aria-label="Filing Intelligence overview"
         >
@@ -52,9 +54,13 @@ function Header() {
         </span>
 
       </div>
+
+      {showNavigation && <SectionNavigation />}
+
     </header>
   )
 }
+
 
 function LoadingState() {
   return (
@@ -141,7 +147,7 @@ function Footer() {
     <footer className="mt-12 border-t border-slate-200 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-6 text-xs leading-relaxed text-slate-500 sm:px-6 lg:px-8">
         <p className="font-semibold text-slate-700">
-          Filing Intelligence · FileSure Take-Home Assignment
+          Filing Intelligence &middot; FileSure Take-Home Assignment
         </p>
 
         <p className="mt-2">
@@ -172,7 +178,14 @@ export default function App() {
         Skip to main content
       </a>
 
-      <Header />
+      <Header
+  showNavigation={
+    !loading &&
+    !error &&
+    Boolean(model) &&
+    model.status !== 'empty'
+  }
+/>
 
       <main
         id="main-content"
