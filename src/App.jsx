@@ -11,6 +11,10 @@ import {
 
 import { useCompanyStory } from './hooks/useCompanyStory.js'
 import CompanyOverview from './components/CompanyOverview.jsx'
+import CompanyTimeline from './components/CompanyTimeline.jsx'
+import KeyInsights from './components/KeyInsights.jsx'
+import DataQualityPanel from './components/DataQualityPanel.jsx'
+import FilingExplorer from './components/FilingExplorer.jsx'
 
 const FinancialOverview = lazy(
   () => import('./components/FinancialOverview.jsx')
@@ -197,6 +201,26 @@ export default function App() {
   >
     <FinancialOverview model={model} />
   </Suspense>
+)}
+
+{model.status !== 'empty' && (
+  <>
+    <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+
+      <CompanyTimeline model={model} />
+
+      <KeyInsights model={model} />
+
+    </div>
+
+    <DataQualityPanel model={model} />
+
+    <FilingExplorer model={model} />
+  </>
+)}
+
+{model.status === 'empty' && (
+  <EmptyState />
 )}
           </>
         ) : null}
